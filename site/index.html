@@ -12,111 +12,91 @@
 <meta property="og:description" content="Which project, which agent, and which servers they left running.">
 <meta property="og:image" content="https://portier.ninggiangboy.com/images/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#143d33">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="images/icon.png">
-<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+<main>
+  <header>
+    <nav aria-label="Links">
+      <a href="https://ninggiangboy.com/">ninggiangboy</a>
+      <span aria-hidden="true">/</span>
+      <span>Portier</span>
+      <span aria-hidden="true">/</span>
+      <a href="https://github.com/ninggiangboy/Portier">github</a>
+    </nav>
 
-<header class="hero">
-  <nav class="nav wrap" aria-label="Main">
-    <a class="brand" href="#"><img src="images/icon.png" width="36" height="36" alt="">Portier</a>
-    <ul class="nav__links">
-      <li><a href="#forgotten">How it decides</a></li>
-      <li><a href="#install">Install</a></li>
-      <li><a href="https://github.com/ninggiangboy/Portier">GitHub</a></li>
-    </ul>
-  </nav>
-  <div class="hero__body wrap">
-    <div class="hero__copy">
+    <div class="intro">
+      <img src="images/icon.png" width="56" height="56" alt="">
       <h1>Know who opened every port</h1>
-      <p class="lede">Coding agents start servers and leave them running. Portier sits in your menu bar, shows which project and which agent each port belongs to, and lets you stop the forgotten ones.</p>
-      <a class="button button--brass" href="https://github.com/ninggiangboy/Portier/releases/latest">Download for Mac</a>
-      <p class="note">Free. Requires macOS 27 or later on Apple silicon.</p>
+      <p>Coding agents start servers and leave them running. Portier sits in your Mac's menu bar, shows which project and which agent each port belongs to, and lets you stop the forgotten ones.</p>
+      <a class="button" href="https://github.com/ninggiangboy/Portier/releases/latest">Download for Mac</a>
+      <p class="meta">Free · macOS 27 or later · Apple silicon</p>
     </div>
-    <img class="popover" src="images/popover-dark.png" width="760" height="1134" fetchpriority="high"
+  </header>
+
+  <picture>
+    <source srcset="images/popover-dark.png" media="(prefers-color-scheme: dark)">
+    <img src="images/popover-light.png" width="760" height="1134" fetchpriority="high"
          alt="The Portier window. Two ports are marked Probably Forgotten, with Open, Copy URL, Always Keep and Stop buttons. Below them, the other ports are grouped by project.">
-  </div>
-</header>
+  </picture>
 
-<main id="main">
-  <section class="corridor">
-    <div class="wrap">
-      <h2>Every port has a name on the door</h2>
-      <p class="intro">Portier follows each server back to whoever started it, even after they have left.</p>
-      <ul class="doors">
-        <li><span class="door"><b>3000</b></span><strong>You</strong><span>next dev, typed into Ghostty</span></li>
-        <li><span class="door"><b>5173</b></span><strong>Claude Code</strong><span>vite, session still open</span></li>
-        <li><span class="door"><b>8080</b></span><strong>opencode</strong><span>node server.js</span></li>
-        <li><span class="door"><b>5432</b></span><strong>Container</strong><span>postgres, from Docker Compose</span></li>
-        <li class="is-ajar"><span class="door"><b>4321</b></span><strong>Nobody any more</strong><span>astro dev, its agent closed 3 days ago</span></li>
+  <div class="details">
+    <section aria-labelledby="opener">
+      <h2 id="opener">Who opened it</h2>
+      <p>You from a terminal, Claude Code, Paseo, opencode or a Docker container. Portier follows each server back to whoever started it, even after they have left.</p>
+    </section>
+
+    <section aria-labelledby="forgotten">
+      <h2 id="forgotten">When a port counts as forgotten</h2>
+      <p>All four must be true. When Portier cannot tell, it assumes the port is still wanted.</p>
+      <ol>
+        <li><h3>Its opener is known</h3><p>An agent session, or one of your terminal windows.</p></li>
+        <li><h3>That session has ended</h3><p>The agent has closed, or the window is gone.</p></li>
+        <li><h3>Nobody has used it for 30 minutes</h3><p>You can change the wait. Time your Mac spends asleep does not count.</p></li>
+        <li><h3>You have not asked to keep it</h3><p>Choose Always Keep once, and Portier leaves that command alone after restarts too.</p></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="stopping">
+      <h2 id="stopping">Stopping the right thing</h2>
+      <p>Portier never stops anything by itself.</p>
+      <ul>
+        <li><h3>The whole command</h3><p>Stopping a dev server also stops the npm process that runs it. Your shell and your agent stay open.</p></li>
+        <li><h3>One container, or a whole project</h3><p>A container stops through Docker and the others keep running. For a project, you see the list first.</p></li>
+        <li><h3>Force only if you say so</h3><p>A server gets five seconds to exit cleanly. After that, forcing it is your decision.</p></li>
+        <li><h3>Not your apps</h3><p>Ports held by macOS and installed apps are listed, without a Stop button.</p></li>
       </ul>
-    </div>
-  </section>
+    </section>
 
-  <section class="rules wrap" id="forgotten">
-    <div class="rules__head">
-      <h2>Forgotten means all four of these</h2>
-      <p>When Portier cannot tell, it assumes the port is still wanted. It never stops anything by itself.</p>
-    </div>
-    <ol>
-      <li><h3>Its opener is known</h3><p>A Claude Code, Paseo or opencode session, or one of your terminal windows.</p></li>
-      <li><h3>That session has ended</h3><p>The agent has closed, or the terminal window is gone.</p></li>
-      <li><h3>Nobody has used it for 30 minutes</h3><p>You can change the wait. Time your Mac spends asleep does not count.</p></li>
-      <li><h3>You have not asked to keep it</h3><p>Choose Always Keep once, and Portier leaves that command alone after restarts too.</p></li>
-    </ol>
-  </section>
+    <section aria-labelledby="privacy">
+      <h2 id="privacy">What it reads stays on your Mac</h2>
+      <p>No account, no administrator password, and nothing sent over the internet. From each process Portier keeps only the few markers agents leave behind, never your tokens.</p>
+    </section>
 
-  <section class="stopping">
-    <div class="wrap">
-      <h2>Stopping the right thing</h2>
-      <dl class="facts">
-        <div><dt>The whole command</dt><dd>Stopping a dev server also stops the npm process that runs it. Your shell and your agent stay open.</dd></div>
-        <div><dt>One container at a time</dt><dd>A container stops through Docker. The others keep running, and so does Docker itself.</dd></div>
-        <div><dt>A whole project</dt><dd>One button stops its servers and containers, after showing you the list.</dd></div>
-        <div><dt>Asks before it surprises you</dt><dd>If one command holds two ports, you see both before either goes down.</dd></div>
-        <div><dt>Asks before force</dt><dd>A server gets five seconds to exit cleanly. Forcing it is your decision.</dd></div>
-        <div><dt>Leaves apps alone</dt><dd>Ports held by macOS and installed apps are listed, without a Stop button.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="privacy wrap">
-    <h2>What it reads stays on your Mac</h2>
-    <p>Portier needs no account and no administrator password, and it sends nothing over the internet. From each process it keeps only the few markers agents leave behind, never your tokens.</p>
-  </section>
-
-  <section class="install" id="install">
-    <div class="wrap">
-      <div class="install__head">
-        <h2>Install in three steps</h2>
-        <a class="button button--brass" href="https://github.com/ninggiangboy/Portier/releases/latest">Download for Mac</a>
-      </div>
-      <ol class="steps">
-        <li><h3>Download</h3><p>Get the .dmg from the latest release and open it.</p></li>
+    <section aria-labelledby="install">
+      <h2 id="install">Install</h2>
+      <ol>
+        <li><h3>Download</h3><p>Get the .dmg from the <a href="https://github.com/ninggiangboy/Portier/releases/latest">latest release</a> and open it.</p></li>
         <li><h3>Drag</h3><p>Put Portier in the Applications folder, then open it from there. It appears in the menu bar, not in the Dock.</p></li>
         <li><h3>Allow</h3><p>Apple has not notarized the app, so macOS blocks it once. In System Settings, open Privacy &amp; Security and choose Open Anyway.</p></li>
       </ol>
-      <div class="terminal">
-        <p>Prefer the terminal? This replaces step 3.</p>
-        <div class="terminal__line">
-          <code id="command">xattr -dr com.apple.quarantine /Applications/Portier.app</code>
-          <button type="button" class="button button--quiet" id="copy">Copy</button>
-        </div>
+      <p>Prefer the terminal? This replaces step 3.</p>
+      <div class="command">
+        <code id="command">xattr -dr com.apple.quarantine /Applications/Portier.app</code>
+        <button type="button" id="copy">Copy</button>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
 
-<footer class="footer wrap">
-  <p>Portier is a personal project, not affiliated with Anthropic, Paseo, opencode or Docker. Project names in the pictures are made up.</p>
-  <ul>
-    <li><a href="https://github.com/ninggiangboy/Portier#readme">Read the guide</a></li>
-    <li><a href="https://github.com/ninggiangboy/Portier/issues">Report a problem</a></li>
-  </ul>
-</footer>
+    <footer>
+      <p>A personal project, not affiliated with Anthropic, Paseo, opencode or Docker. Project names in the picture are made up.</p>
+      <p><a href="https://github.com/ninggiangboy/Portier#readme">Read the guide</a> <a href="https://github.com/ninggiangboy/Portier/issues">Report a problem</a></p>
+    </footer>
+  </div>
+</main>
 
 <script src="page.js"></script>
 </body>
